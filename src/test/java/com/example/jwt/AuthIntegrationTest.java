@@ -29,6 +29,13 @@ class AuthIntegrationTest {
     }
 
     @Test
+    void telegramHelloReturnsMessageWithoutAuthentication() throws Exception {
+        mockMvc.perform(get("/api/telegram-hello"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.message").value("hello-telegram"));
+    }
+
+    @Test
     void signupCreatesUserAndReturnsJwtToken() throws Exception {
         mockMvc.perform(post("/api/auth/signup")
                         .contentType(MediaType.APPLICATION_JSON)
