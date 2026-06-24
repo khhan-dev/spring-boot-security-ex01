@@ -29,6 +29,13 @@ class AuthIntegrationTest {
     }
 
     @Test
+    void versionReturnsCurrentVersionWithoutAuthentication() throws Exception {
+        mockMvc.perform(get("/api/version"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.version").value("1.0.0"));
+    }
+
+    @Test
     void signupCreatesUserAndReturnsJwtToken() throws Exception {
         mockMvc.perform(post("/api/auth/signup")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -82,6 +89,4 @@ class AuthIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.username").value("carol"));
     }
-
 }
-
