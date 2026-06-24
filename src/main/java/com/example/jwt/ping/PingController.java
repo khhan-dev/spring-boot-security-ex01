@@ -12,4 +12,9 @@ public class PingController {
     public Map<String, String> ping() {
         return Map.of("message", "pong");
     }
+
+    @GetMapping("/api/ping2")
+    public Map<String, String> ping2() {
+        return Map.of("message", "pong2");
+    }
 }

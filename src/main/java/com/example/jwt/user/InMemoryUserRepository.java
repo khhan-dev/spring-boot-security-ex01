@@ -2,6 +2,8 @@ package com.example.jwt.user;
 
 import org.springframework.stereotype.Repository;
 
+import java.util.Comparator;
+import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
@@ -21,5 +23,11 @@ public class InMemoryUserRepository {
 
     public Optional<AppUser> findByUsername(String username) {
         return Optional.ofNullable(users.get(username));
+    }
+
+    public List<AppUser> findAll() {
+        return users.values().stream()
+                .sorted(Comparator.comparing(AppUser::username))
+                .toList();
     }
 }
